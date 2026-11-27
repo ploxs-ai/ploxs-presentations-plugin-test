@@ -31,7 +31,7 @@ request to stop. Report a stalled job with its status link instead of retrying f
 Every new deck runs these in order. Never skip one, never claim a step you did not run.
 Tool results name the next step by number - trust that over your memory of this page.
 
-1. **`get_account_status`** - Google Drive is optional (see below). Its
+1. **`get_account_status`** - says where new decks open (see below). Its
    `reviewSettings` and `generatedImages` are the user's settings, and Ploxs enforces
    them: a tool refuses a step the settings have not cleared and says what to do instead.
    `billing.decks.remaining` is how many new MCP decks the account may still make; a new deck, or
@@ -68,11 +68,15 @@ Tool results name the next step by number - trust that over your memory of this 
 
 ## Start
 
-1. Call **`get_account_status`** before every initial deck. If
-   `google.driveConnected` is false, carry on: the deck opens in the Ploxs editor, and its
-   link works in the chat for 24 hours (`list_presentations` or `get_presentation_status`
-   gives a fresh one). Mention once that connecting Google Drive (`links.googleDrive`) makes
-   new decks Google Slides files instead. Creating a deck from authored HTML frames, authored edits, and royalty-free
+1. Call **`get_account_status`** before every initial deck. `google.newDecks` says
+   where the deck will be made: `google` (Google Slides in the user's Drive) or `editor`
+   (the Ploxs editor, whose link works in the chat for 24 hours; `list_presentations` or
+   `get_presentation_status` gives a fresh one). When `google.newDecksChosen` is true it is
+   the user's own choice: follow it and never press them to switch. If they chose Google
+   Slides and `google.driveConnected` is false, ask them to connect Google Drive
+   (`links.googleDrive`) and wait. Without a choice and without Drive, carry on in the
+   editor and mention once that connecting Google Drive makes new decks Google Slides files
+   instead. Creating a deck from authored HTML frames, authored edits, and royalty-free
    images are credit-free; only AI images (AI scenes on the image portal, or
    **`generate_image`**) use credits. The same result
    carries the user's settings: `reviewSettings.styleReview` (review, auto_saved, or
