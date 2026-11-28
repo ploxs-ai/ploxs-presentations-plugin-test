@@ -70,7 +70,7 @@ Tool results name the next step by number - trust that over your memory of this 
 
 1. Call **`get_account_status`** before every initial deck. `google.newDecks` says
    where the deck will be made: `google` (Google Slides in the user's Drive) or `editor`
-   (the Ploxs editor, whose link works in the chat for 24 hours; `list_presentations` or
+   (Ploxs Slides, whose link works in the chat for 24 hours; `list_presentations` or
    `get_presentation_status` gives a fresh one). When `google.newDecksChosen` is true it is
    the user's own choice: follow it and never press them to switch. If they chose Google
    Slides and `google.driveConnected` is false, ask them to connect Google Drive
@@ -399,8 +399,15 @@ Frames convert exactly as authored. Follow the returned contract literally, espe
 
 ## Existing decks
 
-- Use **`list_presentations`** to find known decks.
-- Use **`connect_presentation`** for another Slides URL/id. If it returns an `actionUrl`,
+- **A deck link the user pastes is a deck reference.** Pass a Ploxs Slides link
+  (`ploxs.com/editor/...`) or the Google Slides URL of a deck already on Ploxs straight
+  to any deck tool as `deck_ref`; never connect a Ploxs Slides link. A Ploxs Slides deck
+  opens only for the Ploxs account that made it.
+- Use **`list_presentations`** to find known decks. When the user names a deck by its
+  title, pass `query` with words from the title: it searches every deck on the account,
+  Ploxs Slides and Google Slides, not only the recent ones. If several match and the
+  user's words do not settle it, ask which one.
+- Use **`connect_presentation`** for another Google Slides URL/id. If it returns an `actionUrl`,
   give that short-lived link to the user; they pick the exact file in Google's file
   picker, then call `connect_presentation` again.
 - **Decks Ploxs did not make**: call `connect_presentation` with only the presentation.
